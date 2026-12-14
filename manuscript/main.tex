@@ -1,0 +1,373 @@
+\documentclass[a4paper,fleqn]{cas-sc}
+\usepackage[numbers]{natbib}
+\usepackage{tikz,needspace}
+\ExplSyntaxOn
+\cs_set:Npn \__first_foot: { \hfil\small\thepage\hfil }
+\cs_set_eq:NN \__cas_foot: \__first_foot:
+\ExplSyntaxOff
+
+\renewcommand{\printorcid}{}
+\let\casfirstname\firstname
+\renewcommand{\firstname}{\textcolor{black}{\casfirstname}}
+\IfFileExists{stix.sty}{}{\usepackage{lmodern}}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newtheorem{proposition}[theorem]{Proposition}
+\newproof{proof}{Proof}
+\begin{document}
+\shorttitle{A counterexample to exact word separation by two-state quantum finite automata}
+\shortauthors{I. Arnous}
+\title[mode=title]{A counterexample to exact word separation by two-state quantum finite automata}
+\author[1]{Ibrahim Arnous}
+\affiliation[1]{organization={Embry-Riddle Aeronautical University},city={Daytona Beach},state={Florida},country={USA}}
+
+\begin{abstract}
+Belovs, Montoya and Yakary{\i}lmaz conjectured that a two-state quantum finite automaton with complex amplitudes and a single final measurement can separate any two distinct words with certainty. We disprove the conjecture with two binary words of length fourteen formed by concatenating the same two blocks in opposite orders. Over all pairs of transitions in $\SU(2)$, the trace of their relative product has minimum $47/64$, whereas exact separation requires trace zero. For equally likely inputs, the least two-state error probability is $(128-45\sqrt{7})/256$. Three real states separate this pair exactly. In fact, three complex states separate $ab\,m\,ba$ and $ba\,m\,ab$ for every binary word $m$. An exhaustive calculation in integer arithmetic establishes that every shorter binary pair admits exact two-state separation and that exactly four unordered binary pairs of length fourteen fail to admit such a separation.
+
+\end{abstract}
+\begin{keywords}
+measure-once quantum finite automata \sep separating words problem \sep word maps \sep trace identities
+\MSC[2020]{Primary 68Q45; Secondary 81P68, 20F70.}
+\end{keywords}
+\pagestyle{cas}
+\maketitle
+
+\section{Introduction}
+Given two distinct words, how many states does a finite automaton need to accept one and reject the other? The machine may depend on the pair, and its behavior on all other inputs is unrestricted. Goral\v{c}{\'i}k and Koubek introduced this problem for deterministic automata \cite{gk}. The worst-case number of states grows with the word length. For binary words of the same length $n$, Robson \cite{robson} and Chase \cite{chase} obtained upper bounds with exponents $2/5$ and $1/3$, respectively, up to logarithmic factors. A recent preprint of Bathie gives an $O(n^{1/4}\log^8 n)$ bound \cite{bathie}. Demaine, Eisenstat, Shallit and Wilson \cite{demaine} survey the classical problem and several variations. Belovs, Montoya and Yakary{\i}lmaz study how the state bounds change for alternating, ultrametric, quantum and affine automata \cite{journal}.
+
+For a measure-once quantum automaton, each letter acts by a unitary matrix and the machine measures its state only after reading the last letter \cite{mc}. With two states, even a single letter can act by a rotation through an angle chosen for the pair in the real plane spanned by the two basis states. If the two inputs differ by $d\ne0$ occurrences of that letter, assigning it the angle $\pi/(2|d|)$ and assigning all other letters the identity puts the final states at right angles. We call two words \emph{equal in composition} if each letter occurs equally often in both. Only such pairs remain to be considered. For such a pair, commuting transitions give identical outputs regardless of the order of the letters.
+
+Belovs, Montoya and Yakary{\i}lmaz proved that two complex states always suffice if one word need only be accepted with positive probability and the other with probability zero \cite[Theorem~3]{bmy}. They conjectured in the same paper \cite[Section~3.2]{bmy} that two states could also separate every pair with certainty. For two nonparallel pure states, projection onto the orthogonal complement of the second accepts the first with positive probability. To accept the first with certainty, however, its entire amplitude must lie in the accepting subspace, so the two states must be orthogonal.
+
+For binary words of equal composition, exact separation amounts to making the trace of the relative product of their two transition matrices zero (Lemma~\ref{lem:criterion}). At identity transitions the trace is $2$, so a negative value would also suffice by continuity. Chen and Wu \cite[Conjecture~4.6]{cw} propose a finite collection of families of transitions on which every such pair of distinct words would attain a nonpositive trace.
+
+I encountered this problem while leading a study of periodic switching with Nikhil Amin and Bruno Salles \cite{stabilityposter}. In that project, the team encoded each period of switching between a stable upper triangular $2\times2$ matrix and its transpose as a binary word. The team's Python search sought the shortest pair with matching cyclic counts of length-$k$ blocks but with spectral radii on opposite sides of one. For $k=1$ the counts simply give the composition.
+
+\needspace{9\baselineskip}I adapted the team's search techniques to look for pairs that resisted exact two-state separation. When I examined the surviving candidates, I noticed that the two words in the following pair of length fourteen consist of the same two blocks in opposite orders.
+
+\begin{equation}\label{eq:words}
+\begin{aligned}
+u &= \underbrace{\mathtt{abbabaab}}_{p}\,\underbrace{\mathtt{bababa}}_{q},\\
+v &= \underbrace{\mathtt{bababa}}_{q}\,\underbrace{\mathtt{abbabaab}}_{p}.
+\end{aligned}
+\end{equation}
+Reading across the two lines, we see that the middle ten letters agree. More precisely,
+\[
+ u=\mathtt{ab}\,m\,\mathtt{ba},\qquad
+ v=\mathtt{ba}\,m\,\mathtt{ab},\qquad m=\mathtt{babaabbaba}.
+\]
+A swap at just one end would leave $ab$ and $ba$ after cancellation of the common part. To separate these, start on the horizontal axis, rotate through $\pi/4$ for $a$ and reflect across that axis for $b$. The two final directions are $-\pi/4$ and $\pi/4$. With both swaps present, the same cancellation is impossible.
+
+The pair in \eqref{eq:words} illustrates a difference between the two problems. Since $pq$ and $qp$ are cyclic shifts, their cyclic block counts agree for every $k$. If $P,Q$ are the corresponding block products, then $QP=P^{-1}(PQ)P$ because the matrices in the stability study are invertible. Hence the two orders always have the same spectral radius. In the quantum problem, however, we ask how $PQ$ and $QP$ act on the \emph{same} initial state. Similarity alone tells us little about the angle between the outputs.
+
+The block exchange led to an entirely analytical proof of inseparability. Both $p$ and $q$ split into two-letter groups, each either $ab$ or $ba$. For unitary letter matrices $A,B$, the products $AB$ and $BA$ are conjugate and have the same trace. These two features reduce the optimization over pairs of unitary matrices to a polynomial inequality in two real variables. Theorem~\ref{thm:main} gives the sharp lower bound $47/64$ for the relative trace, ruling out both exact two-state separation and the nonpositive trace in Chen and Wu's conjecture.
+
+We recall the trace criterion in Section~\ref{sec:pre} and prove the bound in Section~\ref{sec:trace}. The matrices attaining the bound serve two purposes in Section~\ref{sec:automata}. They minimize the error for equally likely inputs and, through the double cover of $\SO(3)$, give a three-state real automaton that separates the pair exactly. Section~\ref{sec:image} determines the image of the relative word map. Section~\ref{sec:real} gives a trace criterion for three real states. Section~\ref{sec:closing} states the three-state result for two opposite swaps and discusses the general separation problem. To prove minimality in word length, we give an exact-arithmetic certificate in Appendix~\ref{sec:certificate} covering every shorter binary pair and all four exceptions at length fourteen. Appendix~\ref{app:swaps} proves the two-swap result.
+
+\section{Preliminaries}\label{sec:pre}
+We count states by the dimension of the state space. A $d$-state measure-once quantum finite automaton over an alphabet $\Sigma$ consists of a unit vector $\psi\in\mathbb C^d$, a unitary transition $T_a$ for each $a\in\Sigma$, and an orthogonal projection $\Pi$ onto the accepting subspace. On input $s=s_1\cdots s_n$ it accepts with probability $\|\Pi T_{s_n}\cdots T_{s_1}\psi\|^2$. We say that the machine \emph{separates} two words \emph{exactly} if these probabilities are one and zero in either order. Such a projection exists precisely when the two output states are orthogonal. We can absorb a common initial unitary into $\psi$ and a common final unitary into the choice of $\Pi$.
+
+For unit vectors $\xi,\eta$ we call $\langle\xi,\eta\rangle$ their overlap. We write $\tr$ for the ordinary matrix trace, $I$ for the identity, and $\SU(2)$ for the group of $2\times2$ unitary matrices of determinant one. Every two-dimensional unitary is a scalar phase times an element of $\SU(2)$, as one sees by dividing it by a square root of its determinant.
+
+For a binary word $s$, write $s(A,B)$ for the product obtained by replacing $a,b$ by $A,B$ in written order. We use the inverse matrices as letter transitions so that the output is $s(A,B)^{-1}\psi$ in the column-vector convention above. Since inversion is a bijection of the unitary group, this choice loses no generality. For example, $ab$ gives $B^{-1}A^{-1}\psi=(AB)^{-1}\psi$. For words $u,v$, set $U=u(A,B)$, $V=v(A,B)$ and $W=U^{-1}V$. If the words have the same letter counts, factoring scalar phases out of the transitions leaves $W$ unchanged, so it suffices to take $A,B\in\SU(2)$.
+
+\needspace{12\baselineskip}
+\begin{lemma}[Trace criterion]\phantomsection\label{lem:criterion}
+For fixed $A,B\in\SU(2)$ the smallest possible overlap of the two output states satisfies
+\begin{equation}\label{eq:overlap}
+\min_{\|\psi\|=1}|\langle U^{-1}\psi,V^{-1}\psi\rangle|=\tfrac12|\tr W|.
+\end{equation}
+In particular, a pair with equal letter counts is exactly separable in two states if and only if some choice of transitions gives $\tr W=0$ \cite[Fact~1]{pre}.
+\end{lemma}
+\begin{proof}
+The overlap is $\langle\psi,UV^{-1}\psi\rangle$. Since $UV^{-1}=UW^{-1}U^{-1}$, its matrix has the same two eigenvalues $e^{i\theta},e^{-i\theta}$ as $W$. In an eigenbasis the overlap is $r e^{i\theta}+(1-r)e^{-i\theta}$, with $r\in[0,1]$ the squared modulus of the first coordinate of $\psi$. Every point of the segment joining the eigenvalues has real part $\cos\theta$. At the midpoint $r=1/2$ the imaginary part vanishes, so this point is closest to the origin and its modulus is $|\cos\theta|=|\tr W|/2$.\qed
+\end{proof}
+
+\section{A sharp lower bound on the relative trace}\label{sec:trace}
+
+\begin{theorem}\phantomsection\label{thm:main}
+For the words in \eqref{eq:words},
+\[
+\min_{A,B\in\SU(2)} \tr W=\frac{47}{64}.
+\]
+In particular, no two-state measure-once quantum finite automaton separates the pair exactly.
+\end{theorem}
+
+The block exchange suggests comparing $PQ$ and $QP$ by subtraction, where $P$ and $Q$ represent the two blocks. Quaternions are useful here because reversing the factors changes the sign of just one term in their product. For real scalars $r,s$ and vectors $x,y\in\mathbb R^3$, quaternion multiplication is
+\[
+ (r+x)(s+y)=(rs-x\cdot y)+(ry+sx+x\times y).
+\]
+We write $\operatorname{Re}(r+x)=r$, $\operatorname{Im}(r+x)=x$ and $|r+x|^2=r^2+|x|^2$. Under the identification
+\[
+ r+(x_1,x_2,x_3)\longleftrightarrow
+ \begin{pmatrix}r+i x_1&x_2+i x_3\\-x_2+i x_3&r-i x_1\end{pmatrix},
+\]
+unit quaternions form $\SU(2)$ and the trace is twice the real part.
+
+\begin{lemma}[Polynomial for the relative trace]\phantomsection\label{lem:poly}
+Let $X=AB$, $Y=BA$, $t=(\tr X)^2$ and $h=2-\tr(XY)$. For the pair in \eqref{eq:words}, these parameters satisfy $t,h\ge0$, $t+h\le4$, and
+\begin{equation}\label{eq:deficit}
+2-\tr W=F(t,h),\qquad F(t,h)=t(t-1)^2h(h-1)^2(4-t-h).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $P=p(A,B)$ and $Q=q(A,B)$. Since $U=PQ$ and $V=QP$ are unit quaternions, their Euclidean inner product is $\operatorname{Re}(U^{-1}V)=\tfrac12\tr W$. Expanding $|U-V|^2$ and using the multiplication rule gives
+\begin{equation}\label{eq:distance}
+2-\tr W=|PQ-QP|^2=4|\operatorname{Im}P\times\operatorname{Im}Q|^2.
+\end{equation}
+In two-letter groups, $p=(ab)(ba)(ba)(ab)$ and $q=(ba)^3$. Thus $P=XY^2X$, $Q=Y^3$, and $Y=A^{-1}XA$. Write $z=\tr X=\tr Y$, so $t=z^2$. As quaternions, $X=z/2+x$ and $Y=z/2+y$, where $x,y$ are vectors of the same squared length $s=1-t/4$. Taking the real part of $XY$ gives $h=2(s+x\cdot y)$. Since $|x\cdot y|\le s$, we have $0\le h\le4s=4-t$, and
+\[
+|x\times y|^2=s^2-(h/2-s)^2=\tfrac14h(4-t-h).
+\]
+
+Cayley--Hamilton gives $Y^2=zY-I$, $X^2=zX-I$, and $XYX=\tr(XY)X-Y^{-1}$. The last identity follows by multiplying the characteristic equation of $YX$ on the left by $Y^{-1}$. Substituting into the two block products yields
+\[
+P=z(1-h)X+zY+(1-z^2)I,\qquad Q=(z^2-1)Y-zI.
+\]
+Since $\operatorname{Im}Q$ is a multiple of $y$, only the $x$ term in $\operatorname{Im}P$ contributes to the cross product, which is $z(1-h)(z^2-1)(x\times y)$. Squaring and substituting into \eqref{eq:distance} gives \eqref{eq:deficit}.\qed
+\end{proof}
+
+Figure~\ref{fig:trace-deficit} shows how the lines $t=1$ and $h=1$ divide the triangle. In the two regions containing the maxima, one variable is less than $1$ and the other greater than $1$.
+
+\begin{figure}[pos=!ht]\centering
+\input{trace-deficit.tikz}
+\caption{The polynomial $F(t,h)=2-\tr W$ in \eqref{eq:deficit}. The polynomial vanishes along the dashed lines $t=1$ and $h=1$. The two dots mark the maxima of the polynomial on the triangle, $(1/4,3)$ and $(3,1/4)$.}\label{fig:trace-deficit}
+\end{figure}
+
+\begin{lemma}[Maximum on the triangle]\phantomsection\label{lem:max}
+The maximum of $F$ on $t,h\ge0$, $t+h\le4$ is $81/64$. The only maximizers are $(1/4,3)$ and $(3,1/4)$.
+\end{lemma}
+\begin{proof}
+We first bound $F$ where $t$ and $h$ lie on opposite sides of $1$. Since $F$ is symmetric in $t$ and $h$, we may assume $t\le1\le h$. Put $c=4-t-h$.
+
+The seven factors $t,1-t,1-t,h,h-1,h-1,c$ have product $F$. Divide each by its value at $(t,h)=(1/4,3)$. The resulting seven nonnegative numbers have sum
+\[
+4t+2\frac{1-t}{3/4}+\frac h3+2\frac{h-1}{2}+\frac{c}{3/4}=7.
+\]
+Their product is at most one by the arithmetic--geometric mean inequality. Hence $F(t,h)\le F(1/4,3)=81/64$, with equality only at $(1/4,3)$ in this region.
+
+The other two regions have smaller maxima. If $t,h\le1$, the three numbers $x,(1-x)/2,(1-x)/2$ sum to one, so $x(1-x)^2\le4/27$ for $0\le x\le1$. Applying this twice gives $F\le4(4/27)^2$. If $t,h\ge1$, set $a=t-1$, $b=h-1$. Now $a+b+c=2$, where again $c=4-t-h$. The arithmetic--geometric mean inequality applied to $a/2,a/2,b/2,b/2,c$ gives $a^2b^2c\le16(2/5)^5$. Since $th\le(t+h)^2/4\le4$, we have $F\le2048/3125$. Both bounds are strictly below $81/64$.
+
+Hence the maximum is $81/64$, attained only at $(1/4,3)$ and, by symmetry, $(3,1/4)$.\qed
+\end{proof}
+
+\noindent\textit{Proof of Theorem~\ref{thm:main}.}
+Lemmas~\ref{lem:poly} and \ref{lem:max} give $\tr W\ge2-81/64$. To realize equality, take
+\[
+A=\begin{pmatrix}e^{i\pi/6}&0\\0&e^{-i\pi/6}\end{pmatrix},\qquad
+B=\begin{pmatrix}-i/2&\sqrt3/2\\-\sqrt3/2&i/2\end{pmatrix}.
+\]
+These matrices lie in $\SU(2)$ and satisfy $\tr(AB)=1/2$ and $B^2=-I$. By cyclicity of the trace, $\tr(XY)=\tr(A^2B^2)=-\tr(A^2)=-1$. This realizes $(1/4,3)$, so the least trace is $2-81/64=47/64$. The minimum output overlap is therefore positive by \eqref{eq:overlap}.\qed
+
+
+
+\section{Optimal two-state error and exact separation in three states}\label{sec:automata}
+\begin{corollary}\phantomsection\label{cor:error}
+For the pair \eqref{eq:words}, the smallest output-state overlap modulus in two states is $47/128$. If the two inputs are equally likely, the least probability of error is
+\[
+\frac{128-45\sqrt7}{256}\simeq 0.0349265.
+\]
+\end{corollary}
+\begin{proof}
+We count an error when the measurement identifies the input incorrectly, averaging over the two inputs with weights $1/2$ each. Apply \eqref{eq:overlap} at the minimizing matrices of Theorem~\ref{thm:main}. For equally likely pure states with overlap modulus $c$, the Holevo--Helstrom error is $(1-\sqrt{1-c^2})/2$ \cite{hel}, \cite[Theorem~3.4]{wat}. The optimal measurement is projective, so the machine can implement it as its final measurement. The error increases with $c$ on $[0,1]$. Substituting $c=47/128$ gives the stated error.\qed
+\end{proof}
+
+\begin{corollary}\phantomsection\label{cor:three}
+Exactly three states are needed to separate \eqref{eq:words} with certainty. The three-state transitions and initial state can all be real.
+\end{corollary}
+\begin{proof}
+The group $\SO(3)$ consists of the real orthogonal $3\times3$ matrices of determinant one. Each unit quaternion $g$ acts on imaginary quaternions by the rotation $\pi(g)x=gxg^{-1}$. Indeed, for $g=\cos\theta+n\sin\theta$ with $|n|=1$ and $n$ imaginary, the multiplication rule above fixes the axis $n$ and sends $m\perp n$ to $m\cos(2\theta)+(n\times m)\sin(2\theta)$. Every rotation arises this way, with the two lifts $g$ and $-g$.
+
+Take the real letter transitions $\pi(A^{-1})$ and $\pi(B^{-1})$ from the attaining matrices above. The two outputs now have relative rotation $R=\pi(UV^{-1})$. If $e^{\pm i\theta}$ are the eigenvalues of $UV^{-1}$, its image rotates through $2\theta$ up to the orientation of the axis. Hence
+\[
+k:=\cos(2\theta)=\tfrac12(\tr W)^2-1=-5983/8192.
+\]
+Choose a unit vector $n$ along the rotation axis and a unit vector $m$ perpendicular to it. Since $Rn=n$ and $m^T Rm=k<0$, we can make the overlap vanish by varying the component along the axis. For $\psi=\sqrt s\,n+\sqrt{1-s}\,m$ the overlap is $\psi^T R\psi=s+(1-s)k$. It vanishes at $s=-k/(1-k)=5983/14175$. Projecting onto the first output therefore accepts one word and rejects the other. Theorem~\ref{thm:main} excludes two states. With one state every transition is a scalar phase, so the acceptance probability is independent of the input.\qed
+\end{proof}
+
+\begin{remark}[The qubit construction of Ambainis and Watrous]\normalfont
+Ambainis and Watrous \cite[Section~3]{aw} use the same rotation correspondence in the opposite direction. In their two-way palindrome algorithm, they encode a real unit vector $x$ by a qubit $\Phi(x)$, defined up to phase. Their half-angle formula gives
+\[
+ |\langle\Phi(x),\Phi(y)\rangle|^2=\frac{1+x\cdot y}{2}.
+\]
+Indeed, if the angle between $x$ and $y$ is $\alpha$, we may rotate $x$ to the north pole, where the squared overlap is $\cos^2(\alpha/2)$. The orthogonal outputs in Corollary~\ref{cor:three} would therefore have squared overlap $1/2$ under this encoding. Exact qubit separation requires antipodal vectors. In the palindrome algorithm a positive probability of detecting a mismatch suffices, since the classical control can repeat the test.
+\end{remark}
+
+\section{The word map of \texorpdfstring{$u^{-1}v$}{the relative word} on \texorpdfstring{$\SU(2)$}{SU(2)}}\label{sec:image}
+Let $w=u^{-1}v$ in the free group $F_2=\langle a,b\rangle$. Substitution of $A,B$ for $a,b$ defines the word map $(A,B)\mapsto w(A,B)=W$. The trace bound determines the full image of the word map. To see this, observe that $\tr w(A,B)$ is continuous on the connected group $\SU(2)^2$. The minimum $47/64$ is attained by Theorem~\ref{thm:main}, and $A=B=I$ gives trace $2$. Each intermediate trace therefore occurs. Matrices in $\SU(2)$ with the same trace are conjugate, and conjugating $A,B$ simultaneously conjugates $w(A,B)$. It follows that
+\begin{equation}\label{eq:image}
+w\bigl(\SU(2)^2\bigr)=\{G\in\SU(2):\tr G\ge47/64\}.
+\end{equation}
+In the quotient $\mathrm{PSU}(2)=\SU(2)/\{\pm I\}$ the image misses every half-turn, both of whose lifts have trace zero.
+
+\subsection{Longer counterexamples by power substitution}
+\begin{corollary}\phantomsection\label{cor:powers}
+For positive integers $j,k$, replace $a$ by $a^j$ and $b$ by $b^k$ in both words of \eqref{eq:words}. The resulting pair has length $7(j+k)$, image \eqref{eq:image}, and the same optimal two-state error. Its least exact separation dimension is three.
+\end{corollary}
+\begin{proof}
+The two evaluations now have relative product $w(A^j,B^k)$. Every element of $\SU(2)$ has a $j$th root in $\SU(2)$, obtained by dividing its opposite eigenangles by $j$. Since we may choose the two roots independently, the substituted words realize every evaluation of the original pair, including the minimizing one used in both corollaries of Section~\ref{sec:automata}. The words remain distinct since their first letters differ. Their last letters also differ, and taking $j=k\to\infty$ gives arbitrarily long pairs with no common prefix or suffix.\qed
+\end{proof}
+
+\subsection{What the letter counts tell us}
+For group elements $g,h$ write $[g,h]=g^{-1}h^{-1}gh$, and for subgroups $G,H$ let $[G,H]$ be the subgroup generated by their commutators. In particular, $w=(pq)^{-1}qp=[q,p]$. Equal composition forces $w$ to belong to the commutator subgroup $F_2'$, the kernel of the map recording the two exponent sums (each occurrence of an inverse counts as $-1$). One might ask whether the failure of separation comes from the stronger condition $w\in F_2''=[F_2',F_2']$. This would mean that $w$ vanishes in every group whose commutators commute. In fact distinct positive words, which use no inverse letters, remain distinct modulo $F_2''$ \cite[Fact~2]{pre}.
+
+For our pair the end swaps give a direct calculation. Let $a$ act by $x\mapsto x+1$ and $b$ by $x\mapsto 2x$, composing from right to left. Each $a$ contributes $2^j$ to the translation term, where $j$ counts the preceding $b$'s. The middle ten letters make identical contributions. At the ends, the two contributions change from $1+2^7$ in $u$ to $2+2^6$ in $v$. Both slopes are $2^7$, so
+\[
+ w(x)=x+\frac{(2+2^6)-(1+2^7)}{2^7}=x-\frac{63}{128}.
+\]
+All commutators of affine maps of the line are translations, which commute. Thus $w\notin F_2''$. By Elkasapy and Thom \cite[Theorem~1.1]{et}, this implies that the same word map is surjective on $\SU(n)$ whenever the least prime factor of $n$ is sufficiently large.
+
+Khoi and Toan \cite{khoi} gave a word outside $F_2''$ whose map on $\SU(2)$ is not surjective. For separation, even a proper image could contain a trace-zero matrix. Equation~\eqref{eq:image} excludes that entire conjugacy class for our pair.
+
+\subsection{Chen and Wu's trace tests}
+Chen and Wu \cite{cw} give sufficient conditions for finding trace-zero evaluations. We illustrate why their alternating-count test misses this pair. For a word $s$, let $c_j(s)$ count the $a$'s before the $j$th $b$. In the notation of their paper, the active rows are the indices $j$ for which $c_j(u)\ne c_j(v)$, displayed here as columns.
+\begin{table}[pos=htbp]
+\centering
+\caption{Number of occurrences of $a$ before the $j$th occurrence of $b$.}\label{tab:letters}
+\begin{tabular}{lrrrrrrr}
+\toprule
+$j$ & 1&2&3&4&5&6&7\\\midrule
+$u$&1&1&2&4&4&5&6\\
+$v$&0&1&2&4&4&5&7\\\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:letters}, the only nonzero differences $c_j(v)-c_j(u)$ are $-1$ at $j=1$ and $1$ at $j=7$. These positions have the same parity, so $\sum_{j=1}^7(-1)^j(c_j(v)-c_j(u))=0$. The involution test in Appendix~\ref{sec:certificate} also fails to separate this pair. Deleting adjacent equal letters repeatedly reduces both inputs to $\mathtt{bababa}$. Taken alone, these two tests leave the pair undecided. The positive lower bound in Theorem~\ref{thm:main} rules out every choice of transitions and thus disproves \cite[Conjecture~4.6]{cw}.
+
+\needspace{13\baselineskip}
+\section{A trace criterion for three real states}\label{sec:real}
+The construction in Corollary~\ref{cor:three} also gives a test for an arbitrary equal-composition pair.
+
+\begin{proposition}\phantomsection\label{prop:three}
+Two binary words with equal letter counts are exactly separable by a three-state automaton with real amplitudes if and only if
+\[
+\min_{A,B\in\SU(2)}|\tr W|\le\sqrt2.
+\]
+Equivalently, the minimum of $\tr W$ is at most $\sqrt2$.
+\end{proposition}
+\begin{proof}
+Multiplying an orthogonal $3\times3$ matrix of determinant $-1$ by $-1$ gives a rotation. This change contributes the same sign to both outputs because the two words have the same letter counts. Since every rotation lifts to $\SU(2)$, all choices of real transitions are covered by $\pi(A^{-1}),\pi(B^{-1})$. For each fixed choice, the interval of real overlaps is $[\cos(2\theta),1]$, as in Corollary~\ref{cor:three}. It contains zero exactly when $\cos(2\theta)=(\tr W)^2/2-1\le0$, or $|\tr W|\le\sqrt2$.
+
+For the last assertion, the trace has value $2$ at $A=B=I$ and varies continuously on the compact, path-connected space $\SU(2)^2$. If its minimum is at most $\sqrt2$, it takes the value $\sqrt2$ on a path to a minimizer. The converse follows at once from $\tr W\le|\tr W|$.\qed
+\end{proof}
+
+\section{Two opposite swaps and the general separation problem}\label{sec:closing}
+The minimum $47/64$ lies between the two thresholds, $0$ and $\sqrt2$. Power substitutions preserve this minimum, so none of the longer pairs in Corollary~\ref{cor:powers} requires more than three real states. By Proposition~\ref{prop:three}, a counterexample in three real states would require a pair whose relative trace stays above $\sqrt2$ throughout $\SU(2)^2$. 
+ 
+All four pairs in Table~\ref{tab:four} share the same relative trace polynomial, so Proposition~\ref{prop:three} gives a real three-state separator for each. They also have the same two end swaps. With complex amplitudes, the middle word can be arbitrary.
+
+\begin{proposition}\phantomsection\label{prop:swaps}
+For every $m\in\{a,b\}^*$, a three-state measure-once quantum finite automaton with complex amplitudes separates $ab\,m\,ba$ and $ba\,m\,ab$ exactly.
+\end{proposition}
+
+Appendix~\ref{app:swaps} gives the proof. The construction reduces exact separation to finding a zero of a complex-valued function. For some middle words the zero occurs at an endpoint of the parameter interval. For the others a change in winding number forces an interior zero.
+
+I lean toward the view that three complex states suffice for every pair of distinct words. The two-swap family provides one reason for this expectation. Another comes from the geometry of the output states. A real rotation fixes an axis, so one eigenvalue is always $1$. In $\SU(3)$ all three eigenvalues may vary subject to their product being $1$. If $\lambda_1,\lambda_2,\lambda_3$ are the eigenvalues of $UV^{-1}$, then in an orthonormal eigenbasis the overlap is
+\[
+ \langle\psi,UV^{-1}\psi\rangle=\sum_{j=1}^3|\psi_j|^2\lambda_j.
+\]
+The weights can be any nonnegative numbers summing to one. The segment of Lemma~\ref{lem:criterion} thus becomes a possibly degenerate triangle. What remains open is whether, for every distinct equal-composition pair, the letter transitions can be chosen so that this triangle contains the origin.
+
+\appendix
+\section{Minimality of length fourteen}\label{sec:certificate}
+We measure a pair by the length of its longer word. To prove minimality, we certify exact separation for all shorter binary pairs. Extending the calculation to length fourteen gives the complete list of exceptions.
+
+\paragraph{Reduction to equal-composition pairs.}
+If the count of one letter differs by $d\ne0$ between the words, assign that letter the diagonal matrix $D(\theta)=\operatorname{diag}(e^{i\theta},e^{-i\theta})$, with $\theta=\pi/(2|d|)$, and assign the other letter $I$. The relative trace is $2\cos(d\theta)=0$. This also settles every pair of unequal lengths, since at least one letter count must differ. For equal composition, a common prefix cancels from $U^{-1}V$ and a common suffix only conjugates it. Trim both ends and order the surviving words so that $u$ begins with $a$. Then $v$ begins with $b$ and their final letters differ. Each remaining unordered pair occurs once.
+
+\paragraph{Two tests using rotations and involutions.}
+Choose one letter to act by $D(\theta)$ and the other by a pure imaginary unit quaternion $J$ perpendicular to the axis of $D$. The identity $JD(\theta)=D(-\theta)J$ lets us move every $J$ to the right. For a word $s$ the result is $D(d_s\theta)J^m$, where $m$ counts the second letter and $d_s$ counts the first with sign $(-1)^j$ after $j$ occurrences of the second. Equal composition fixes $m$, giving relative trace $2\cos((d_v-d_u)\theta)$. If the signed counts differ, choosing $\theta=\pi/(2|d_v-d_u|)$ settles the pair. We test both choices of the diagonal letter.
+
+A second test cancels adjacent equal letters using $a^2=b^2=1$. Distinct reduced words yield a nonidentity relative word of even length in the group $C_2*C_2=\langle a,b\mid a^2=b^2=1\rangle$, hence a nonzero power of $ab$. To see what this gives in $\SU(2)$, take pure imaginary unit quaternions for $A,B$. Their squares are $-I$, so cancellation changes the evaluation by at most a central sign. Varying the angle between their axes gives $AB$ any eigenangle in $[0,\pi]$. Some such angle makes the trace of the required nonzero power vanish.
+
+\paragraph{An integer witness for each remaining separable pair.}
+For an integer quaternion pair $A,B$, evaluate the words without normalizing and take the dot product of their four coordinates. Division by the positive norms of the letters changes only its magnitude. Indeed, for the two unnormalized products $U,V$ the relative trace after normalization is $2(U\cdot V)/(|U||V|)$. A nonpositive dot product suffices. Along a path from the identity to the normalized generators the trace starts at $2$ and reaches zero.
+
+We call an integer quaternion primitive if its four coordinates have greatest common divisor one. The verifier enumerates pairs of primitive quaternions $A=(a,b,0,0)$ and $B=(c,d,e,0)$ of squared norm at most $13$, with $a,c\ge0$ and $b,e>0$. It removes a pair as soon as one choice gives a nonpositive dot product. With either word of length $n\le14$, the product norm is at most $13^{n/2}$. The sum of the absolute terms in the final dot product is at most $13^{14}<2^{63}$ by Cauchy--Schwarz, so signed 64-bit arithmetic suffices on this grid.
+
+\begin{table}[pos=htbp]
+\centering
+\caption{Counts of trimmed unordered pairs after each test, including the individual check in the last column.}\label{tab:counts}
+\begin{tabular}{lrrrr}
+\toprule
+Length & Initial pairs & After both tests & After grid & Inseparable\\
+\midrule
+$2$--$13$ & $1{,}622{,}259$ & $40{,}486$ & $0$ & $0$\\
+$14$ & $4{,}665{,}412$ & $102{,}622$ & $5$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As Table~\ref{tab:counts} shows, every pair through length thirteen passes one of the tests. At length fourteen, the grid leaves five pairs. For one of these pairs, a witness is
+\[
+ (u,v)=(a^{12}b^2,b^2a^{12}),\qquad A=(5,7,0,0),\quad B=(15,11,23,0).
+\]
+The dot product is strictly negative in arbitrary-precision arithmetic, so this pair is separable. Table~\ref{tab:four} gives the remaining four.
+
+\begin{table}[pos=htbp]
+\centering
+\caption{All unordered binary pairs of length fourteen that fail exact two-state separation.}\label{tab:four}
+\begin{tabular}{ll}
+\toprule
+$u$ & $v$\\\midrule
+\texttt{abbabaabbababa} & \texttt{bababaabbabaab}\\
+\texttt{abbaabababbaba} & \texttt{babaabababbaab}\\
+\texttt{ababbababaabba} & \texttt{baabbababaabab}\\
+\texttt{abababbaababba} & \texttt{baababbaababab}\\\bottomrule
+\end{tabular}
+\end{table}
+
+Writing $x=\tr A$, $y=\tr B$ and $z=\tr(AB)$, we have $h=x^2+y^2-xyz$ by expanding $\tr(A^2B^2)$ with Cayley--Hamilton. For each row the program multiplies out $u^{-1}v$ symbolically as a linear combination of $I,A,B,AB$. For example, the identity $AB+(AB)^{-1}=zI$ gives $BA=(z-xy)I+yA+xB-AB$. Together with $A^{-1}=xI-A$ and $B^{-1}=yI-B$, this lets us reduce after each letter. All four traces equal $2-F(z^2,x^2+y^2-xyz)$ as polynomials in $x,y,z$. Theorem~\ref{thm:main} therefore certifies each survivor. Any length-fourteen pair with a common end trims to a shorter pair, so the list is complete.
+
+\section{Proof of Proposition~\ref{prop:swaps}}\label{app:swaps}
+The factorization $u=pq$, $v=qp$ was useful for the lower bound. For the upper bound we use only the two end swaps, so the middle word need not have any particular factorization.
+
+
+\begin{proof}
+Fix $m\in\{a,b\}^*$, possibly empty, and let $u=ab\,m\,ba$ and $v=ba\,m\,ab$. For $A,B\in\SU(3)$ put $X=AB$, $Y=BA$, $H=m(A,B)$, $C=XY^{-1}$ and $T=YH$. Since $X=CY$, the two products are $U=CTY$ and $V=TCY$. Hence
+\[
+ UV^{-1}=CTC^{-1}T^{-1}.
+\]
+For a unit vector $p$, write $J_p=2pp^*-I$. This matrix fixes $p$ and negates every vector orthogonal to $p$. We seek $C=J_p$ and $p^*Tp=0$. Since $TJ_pT^{-1}=J_{Tp}$ and $J_p^{-1}=J_p$, these conditions imply that $UV^{-1}=J_pJ_{Tp}$ acts by $-1$ on the plane spanned by $p,Tp$ and by $1$ on its orthogonal complement. For a unit vector $q$ in that complement, $\psi=(p+q)/\sqrt2$ gives $\langle\psi,UV^{-1}\psi\rangle=0$. Thus the outputs $U^{-1}\psi$ and $V^{-1}\psi$ are orthogonal, and projection onto the first separates the words.
+
+Take $p=e_3$ in the standard basis of $\mathbb C^3$. For $0\le s\le\pi/2$ and $|z|=1$, set
+\[
+ A=\operatorname{diag}(1,-1,-1),\qquad
+ B(s,z)=\operatorname{diag}(z^{-1},1,z)
+ \begin{pmatrix}
+ 0&-\cos s&\sin s\\
+ 1&0&0\\
+ 0&\sin s&\cos s
+ \end{pmatrix}.
+\]
+Both matrices are unitary of determinant one. Since $A=J_{e_1}$ and $Be_1=e_2$, we have $C=ABA^{-1}B^{-1}=J_{e_1}J_{e_2}=J_{e_3}$ throughout the family.
+
+It remains to make $f_s(z)=e_3^*T e_3$ vanish. Write $t=ba\,m$, so that $T=t(A,B)$, and let $r$ and $d$ count the letters $a$ and $b$ in $t$, respectively. At $s=0$ the third basis vector is an eigenvector of both matrices, giving $f_0(z)=(-1)^r z^d$. As $z$ travels once around the unit circle, this curve winds $d\ge1$ times around the origin.
+
+At $s=\pi/2$ the matrix $B$ sends $e_1$ to $e_2$, $e_2$ to $ze_3$ and $e_3$ to $z^{-1}e_1$, while $A$ only changes signs. If $3\nmid d$, the final basis vector is orthogonal to $e_3$ and we are done. If $3\mid d$, each complete cycle contributes the factor $1\cdot z\cdot z^{-1}=1$, so $f_{\pi/2}$ is constant in $z$ and equals $1$ or $-1$. Its winding number is zero. The map $(s,z)\mapsto f_s(z)$ is continuous because $t$ is a finite word. If it were everywhere nonzero, it would give a homotopy of loops in $\mathbb C\setminus\{0\}$, whose winding number must be constant. Thus some $f_s(z)$ must vanish, completing the construction.\qed
+\end{proof}
+
+\needspace{9\baselineskip}
+\section*{Acknowledgments}
+The author thanks Nikhil Amin and Bruno Salles for their collaboration on the switched linear systems project and Ronald Adams for mentoring that work. The author thanks Abuzer Yakary{\i}lmaz for suggesting the comparison with the qubit construction of Ambainis and Watrous.
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Code availability}
+The supplement contains the verifier, pinned dependency versions and a run log. Running \texttt{python verify\_counterexample.py} reproduces Table~\ref{tab:counts} and checks the two-state trace identities. The proof of Proposition~\ref{prop:swaps} is independent of this computation. The verifier matches release v1.0 (commit \href{https://github.com/IARNOUS/exact-word-separation/tree/a9fc49d20b481270d7f85325a74a2f60ff8bd016}{\texttt{a9fc49d}}) of \url{https://github.com/IARNOUS/exact-word-separation}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+The author used ChatGPT and Codex in developing and checking the verification code, exploring the mathematical arguments, and drafting and revising parts of the exposition and \LaTeX{} manuscript. The author takes responsibility for the arguments, computations and text.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
