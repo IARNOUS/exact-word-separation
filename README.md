@@ -56,5 +56,3 @@ I. Arnous, *A counterexample to exact word separation by two-state quantum finit
 The search techniques grew out of a [switched linear systems project](https://www.researchgate.net/publication/418452151_Stability_and_Instability_in_Switched_Linear_Systems_How_the_Order_of_Matrix_Transformations_Affects_Dynamical_Behavior) with Nikhil Amin and Bruno Salles, mentored by Ronald Adams. Abuzer Yakaryılmaz suggested comparing the construction with the qubit encoding of Ambainis and Watrous.
 
 The verification software is distributed under the [MIT license](LICENSE). The Elsevier CAS files carry their own LaTeX Project Public License notices.
-
-The author used ChatGPT and Codex for mathematical exploration, verification code, and drafting and editing parts of the manuscript. The author takes responsibility for the mathematics, computations and text.
